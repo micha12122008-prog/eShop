@@ -1,0 +1,330 @@
+body {
+  margin: 0;
+  padding: 0;
+  font-family: Arial;
+  background: #f9f9f9;
+}
+
+header {
+  background-color: #7a7a7a;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 12px 20px;
+}
+
+.title {
+  color: white;
+  font-weight: bold;
+  font-size: 20px;
+}
+
+.create-btn {
+  background-color: transparent;
+  border: 1px solid white;
+  color: white;
+  font-weight: bold;
+  padding: 8px 16px;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.create-btn:hover {
+  background-color: rgba(255, 255, 255, 0.2);
+}
+
+.filters {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 15px;
+  margin: 10px 20px;
+  background: #e5e5e5;
+  border: 1px solid #d0d0d0;
+  border-radius: 8px;
+}
+
+.filters select,
+.filters input {
+  height: 38px;
+  padding: 0 10px;
+  border: 1px solid #bdbdbd;
+  border-radius: 6px;
+  font-size: 14px;
+  background: #fff;
+  outline: none;
+  transition: border-color 0.2s;
+}
+
+.filters select:focus,
+.filters input:focus {
+  border-color: #90caf9;
+  box-shadow: 0 0 0 3px rgba(144, 202, 249, 0.3);
+}
+
+@media (max-width: 700px) {
+  .filters {
+    flex-direction: column;
+  }
+
+  .filters select,
+  .filters input {
+    width: 100%;
+  }
+}
+
+/*Контейнер продуктів*/
+.product-container {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+  gap: 20px;
+  padding: 20px;
+  box-sizing: border-box;
+}
+
+/*Картка товару */
+.product-card {
+  background-color: white;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.16);
+  overflow: hidden;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: transform 0.2s;
+  padding: 15px;
+}
+
+
+.product-card:hover {
+  transform: scale(1.02);
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.2);
+  transition: transform 0.2s;
+}
+
+.product-card img {
+  width: 100%;
+  object-fit: contain;
+  height: 180px;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+/*Знижка і категорія*/
+.discount {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  background-color: red;
+  color: white;
+  padding: 5px 10px;
+  border-radius: 12px;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.category {
+  position: absolute;
+  top: 180px;
+  right: 10px;
+  background: rgba(0, 0, 0, 0.6);
+  color: #fff;
+  padding: 4px 10px;
+  border-radius: 10px;
+  font-size: 14px;
+  font-style: italic;
+}
+
+/*Інформація*/
+.product-info {
+  text-align: left;
+  display: flex;
+  flex-direction: column;
+  flex-grow: 1;
+}
+
+.product-info h3 {
+  font-size: 18px;
+  font-weight: bold;
+  margin: 10px 0 5px;
+  color: #333;
+}
+
+.product-info p {
+  text-align: justify;
+  margin: 5px 0;
+  flex-grow: 1;
+}
+
+.price {
+  font-weight: bold;
+  color: #fb0015;
+  font-size: 20px;
+  margin-top: 5px;
+}
+
+/*Редагування та видалення іконок*/
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  font-size: 22px;
+  padding-top: 5px;
+}
+
+.actions .edit {
+  color: #2e7d32;
+  cursor: pointer;
+  transition: transform 0.2s, color 0.2s;
+}
+
+.actions .delete {
+  color: #d32f2f;
+  cursor: pointer;
+  transition: transform 0.2s, color 0.2s;
+}
+
+.actions .edit:hover {
+  transform: scale(1.2);
+  color: #43a047;
+}
+
+.actions .delete:hover {
+  transform: scale(1.2);
+  color: #ef5350;
+}
+
+/* Модалка */
+.overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background-color: rgba(0, 0, 0, 0.5);
+  justify-content: center;
+  align-items: center;
+  z-index: 1000;
+}
+
+.modal {
+  background-color: #fff;
+  border-radius: 6px;
+  width: 500px;
+  box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+  overflow: hidden;
+  animation: fadeIn 0.3s ease;
+}
+
+.modal-header {
+  background-color: #6da9ff;
+  color: white;
+  font-weight: bold;
+  padding: 10px;
+  text-align: center;
+  position: relative;
+}
+
+.close-btn {
+  position: absolute;
+  right: 10px;
+  top: 5px;
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: white;
+}
+
+/* Форма */
+form {
+  display: flex;
+  flex-direction: column;
+  padding: 15px;
+}
+
+label {
+  font-size: 14px;
+  margin-top: 10px;
+}
+
+input,
+textarea,
+select {
+  width: 100%;
+  padding: 6px;
+  margin-top: 3px;
+  box-sizing: border-box;
+  border-radius: 4px;
+  border: 1px solid #ccc;
+}
+
+.save-btn {
+  margin-top: 15px;
+  padding: 10px;
+  background-color: #6da9ff;
+  color: white;
+  border: none;
+  cursor: pointer;
+  font-weight: bold;
+  border-radius: 5px;
+  transition: background 0.2s;
+}
+
+.save-btn:hover {
+  background-color: #4e91f5;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@media (max-width: 600px) {
+  .product-card img {
+    height: 150px;
+  }
+}
+
+/* Пагінація */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 6px;
+  margin: 20px 0 40px;
+  flex-wrap: wrap;
+}
+
+.pagination button {
+  background: #7a7a7a;
+  color: white;
+  border: none;
+  border-radius: 4px;
+  padding: 8px 12px;
+  font-size: 14px;
+  cursor: pointer;
+  transition: background 0.2s, transform 0.1s;
+}
+
+.pagination button:hover {
+  background: #5e5e5e;
+  transform: scale(1.05);
+}
+
+.pagination button.active {
+  background: #4e91f5;
+  font-weight: bold;
+}
+
+.pagination button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
